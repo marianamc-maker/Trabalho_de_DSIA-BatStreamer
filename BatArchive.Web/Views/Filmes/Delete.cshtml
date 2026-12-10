@@ -1,0 +1,39 @@
+
+@model BatArchive.Domain.Entities.Filme
+
+@{
+    ViewData["Title"] = "Excluir filme";
+}
+
+<h1>Excluir filme</h1>
+
+<div class="alert alert-warning">
+    Tem certeza de que deseja excluir este filme?
+    Esta ação não poderá ser desfeita.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Título</dt>
+    <dd class="col-sm-9">@Model.Titulo</dd>
+
+    <dt class="col-sm-3">Ano de lançamento</dt>
+    <dd class="col-sm-9">@Model.AnoLancamento</dd>
+
+    <dt class="col-sm-3">Saga</dt>
+    <dd class="col-sm-9">@Model.Saga?.Nome</dd>
+</dl>
+
+<form asp-action="Delete"
+      asp-route-id="@Model.Id"
+      method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Confirmar exclusão
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>

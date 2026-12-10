@@ -1,8 +1,75 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+@{
+    ViewData["Title"] = "Início";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="bg-dark text-white rounded-3 p-5 mb-4">
+
+    <h1 class="display-4 fw-bold text-warning">
+        BatArchive
+    </h1>
+
+    <p class="lead">
+        O arquivo cinematográfico do Cavaleiro das Trevas.
+    </p>
+
+    <p>
+        Explore, cadastre e gerencie os diferentes filmes
+        e sagas cinematográficas do Batman.
+    </p>
+
+    <a asp-controller="Filmes"
+       asp-action="Index"
+       class="btn btn-warning btn-lg">
+        Explorar filmes
+    </a>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-6">
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h2 class="card-title">Sagas cinematográficas</h2>
+
+                <p class="card-text">
+                    Gerencie os diferentes universos
+                    cinematográficos do Batman.
+                </p>
+
+                <a asp-controller="Sagas"
+                   asp-action="Index"
+                   class="btn btn-dark">
+                    Gerenciar sagas
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h2 class="card-title">Catálogo de filmes</h2>
+
+                <p class="card-text">
+                    Consulte, cadastre, edite e organize
+                    os filmes do Cavaleiro das Trevas.
+                </p>
+
+                <a asp-controller="Filmes"
+                   asp-action="Index"
+                   class="btn btn-dark">
+                    Gerenciar filmes
+                </a>
+
+            </div>
+        </div>
+    </div>
+
 </div>

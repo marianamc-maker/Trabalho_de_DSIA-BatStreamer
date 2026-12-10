@@ -1,0 +1,76 @@
+
+@model BatArchive.Domain.Entities.Filme
+
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Titulo" class="form-label">Título</label>
+
+    <input asp-for="Titulo"
+           class="form-control"
+           maxlength="200"
+           required />
+
+    <span asp-validation-for="Titulo" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="AnoLancamento" class="form-label">
+        Ano de lançamento
+    </label>
+
+    <input asp-for="AnoLancamento"
+           class="form-control"
+           type="number"
+           min="1900"
+           required />
+
+    <span asp-validation-for="AnoLancamento" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="DuracaoMinutos" class="form-label">
+        Duração em minutos
+    </label>
+
+    <input asp-for="DuracaoMinutos"
+           class="form-control"
+           type="number"
+           min="1"
+           required />
+
+    <span asp-validation-for="DuracaoMinutos" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Diretor" class="form-label">Diretor</label>
+
+    <input asp-for="Diretor"
+           class="form-control"
+           maxlength="150"
+           required />
+
+    <span asp-validation-for="Diretor" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="SagaId" class="form-label">Saga</label>
+
+    <select asp-for="SagaId"
+            asp-items="ViewBag.Sagas"
+            class="form-select"
+            required>
+
+        <option value="">Selecione uma saga</option>
+
+    </select>
+
+    <span asp-validation-for="SagaId" class="text-danger"></span>
+
+    <div class="form-text">
+        Caso a saga não esteja cadastrada,
+        <a asp-controller="Sagas" asp-action="Create">
+            cadastre uma nova saga.
+        </a>
+    </div>
+</div>

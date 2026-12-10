@@ -1,0 +1,38 @@
+@model BatArchive.Domain.Entities.Saga
+
+@{
+    ViewData["Title"] = "Excluir saga";
+}
+
+<h1>Excluir saga</h1>
+
+<div class="alert alert-warning">
+    Tem certeza de que deseja excluir esta saga?
+    Sagas com filmes vinculados não poderão ser excluídas.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Nome</dt>
+    <dd class="col-sm-9">@Model.Nome</dd>
+
+    <dt class="col-sm-3">Ano de início</dt>
+    <dd class="col-sm-9">@Model.AnoInicio</dd>
+
+    <dt class="col-sm-3">Ator inicial</dt>
+    <dd class="col-sm-9">@Model.AtorInicial</dd>
+</dl>
+
+<form asp-action="Delete"
+      asp-route-id="@Model.Id"
+      method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Confirmar exclusão
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>

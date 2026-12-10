@@ -1,0 +1,36 @@
+@model BatArchive.Domain.Entities.Saga
+
+@{
+    ViewData["Title"] = "Detalhes da saga";
+}
+
+<h1>@Model.Nome</h1>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Identificador</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Nome</dt>
+    <dd class="col-sm-9">@Model.Nome</dd>
+
+    <dt class="col-sm-3">Descrição</dt>
+    <dd class="col-sm-9">@Model.Descricao</dd>
+
+    <dt class="col-sm-3">Ano de início</dt>
+    <dd class="col-sm-9">@Model.AnoInicio</dd>
+
+    <dt class="col-sm-3">Ator inicial</dt>
+    <dd class="col-sm-9">@Model.AtorInicial</dd>
+</dl>
+
+<a asp-action="Edit"
+   asp-route-id="@Model.Id"
+   class="btn btn-warning">
+    Editar
+</a>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Voltar
+</a>

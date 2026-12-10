@@ -1,0 +1,79 @@
+@model IEnumerable<BatArchive.Domain.Entities.Saga>
+
+@{
+    ViewData["Title"] = "Sagas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Sagas cinematográficas</h1>
+
+    <a asp-action="Create" class="btn btn-warning">
+        + Nova saga
+    </a>
+</div>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Sucesso"]
+    </div>
+}
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Erro"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Nenhuma saga cadastrada.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Ano de início</th>
+                    <th>Ator inicial</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var saga in Model)
+                {
+                    <tr>
+                        <td>@saga.Nome</td>
+                        <td>@saga.AnoInicio</td>
+                        <td>@saga.AtorInicial</td>
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@saga.Id"
+                               class="btn btn-sm btn-info">
+                                Detalhes
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@saga.Id"
+                               class="btn btn-sm btn-warning">
+                                Editar
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@saga.Id"
+                               class="btn btn-sm btn-danger">
+                                Excluir
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
