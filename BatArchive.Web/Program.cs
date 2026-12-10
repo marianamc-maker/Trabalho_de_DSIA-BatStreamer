@@ -1,15 +1,37 @@
+using BatArchive.Domain.Interfaces;
+using BatArchive.Infrastructure.Context;
+using BatArchive.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Configuração do MVC
 builder.Services.AddControllersWithViews();
+
+// Configuração do PostgreSQL
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString(
+            "DefaultConnection"
+        )
+    )
+);
+
+// Registro dos repositórios
+builder.Services.AddScoped(
+    typeof(IRepository<>),
+    typeof(Repository<>)
+);
+
+builder.Services.AddScoped<ISagaRepository, SagaRepository>();
+builder.Services.AddScoped<IFilmeRepository, FilmeRepository>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configuração do ambiente
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -20,8 +42,10 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+// Configuração das rotas MVC
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}"
+);
 
 app.Run();
