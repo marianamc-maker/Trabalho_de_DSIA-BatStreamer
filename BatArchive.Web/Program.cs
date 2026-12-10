@@ -1,8 +1,10 @@
+
 using BatArchive.Domain.Interfaces;
 using BatArchive.Infrastructure.Context;
 using BatArchive.Infrastructure.Repositories;
-using Microsoft.EntityFrameworkCore;
 using BatArchive.Application.Services;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,9 +29,22 @@ builder.Services.AddScoped(
 builder.Services.AddScoped<ISagaRepository, SagaRepository>();
 builder.Services.AddScoped<IFilmeRepository, FilmeRepository>();
 
-// Registro dos serviços da camada Application
+// Registro dos serviços
 builder.Services.AddScoped<SagaService>();
 builder.Services.AddScoped<FilmeService>();
+
+// Configuração da API e Swagger
+builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "BatArchive API",
+        Version = "v1",
+        Description = "API REST para gerenciamento dos filmes do Batman."
+    });
+});
 
 var app = builder.Build();
 
@@ -38,16 +53,32 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
+    app.UseHttpsRedirection();
 }
 
-app.UseHttpsRedirection();
+// Swagger
+app.UseSwagger();
+
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint(
+        "/swagger/v1/swagger.json",
+        "BatArchive API v1"
+    );
+
+    options.DocumentTitle = "BatArchive API";
+});
+
 app.UseStaticFiles();
 
 app.UseRouting();
 
 app.UseAuthorization();
 
-// Configuração das rotas MVC
+// Rotas da API REST
+app.MapControllers();
+
+// Rotas MVC
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}"
