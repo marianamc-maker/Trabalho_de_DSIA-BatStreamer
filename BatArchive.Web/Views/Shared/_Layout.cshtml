@@ -7,7 +7,11 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
 
-    <title>@ViewData["Title"] - BatArchive</title>
+    <title>@ViewData["Title"] | BatArchive</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="~/images/bat-symbol.svg" />
 
     <link rel="stylesheet"
           href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
@@ -18,15 +22,22 @@
 </head>
 
 <body>
+
     <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-4">
+        <nav class="navbar navbar-expand-md navbar-dark">
 
             <div class="container">
 
-                <a class="navbar-brand text-warning fw-bold"
+                <a class="navbar-brand"
                    asp-controller="Home"
                    asp-action="Index">
-                    BatArchive
+
+                    <img src="~/images/bat-symbol.svg"
+                         alt="Símbolo do BatArchive"
+                         class="bat-logo" />
+
+                    BATARCHIVE
+
                 </a>
 
                 <button class="navbar-toggler"
@@ -41,9 +52,10 @@
 
                 </button>
 
-                <div class="collapse navbar-collapse" id="navbarMenu">
+                <div class="collapse navbar-collapse"
+                     id="navbarMenu">
 
-                    <ul class="navbar-nav">
+                    <ul class="navbar-nav ms-auto">
 
                         <li class="nav-item">
                             <a class="nav-link"
@@ -71,9 +83,9 @@
 
                         <li class="nav-item">
                             <a class="nav-link"
-                            href="@Url.Content("~/swagger")"
-                            target="_blank"
-                            rel="noopener noreferrer">
+                               href="@Url.Content("~/swagger")"
+                               target="_blank"
+                               rel="noopener noreferrer">
                                 API REST
                             </a>
                         </li>
@@ -86,23 +98,50 @@
     </header>
 
     <div class="container">
-        <main role="main" class="pb-3">
+
+        <main role="main">
             @RenderBody()
         </main>
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - BatArchive | Projeto acadêmico
+    <footer class="footer">
+
+        <div class="container text-center">
+
+            <div class="footer-brand mb-2">
+                BATARCHIVE
+            </div>
+
+            <small>
+                O arquivo cinematográfico do Cavaleiro das Trevas.
+            </small>
+
+            <br />
+
+            <small>
+                &copy; 2026 — Projeto acadêmico |
+                Sistemas de Informação — UNIPAM
+            </small>
+
+            <br />
+
+            <small>
+                Projeto não oficial e sem fins comerciais.
+            </small>
+
         </div>
+
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

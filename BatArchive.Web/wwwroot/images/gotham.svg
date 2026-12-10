@@ -1,0 +1,72 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 450">
+
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#09090b"/>
+            <stop offset="100%" stop-color="#303035"/>
+        </linearGradient>
+
+        <pattern id="windows"
+                 width="28"
+                 height="35"
+                 patternUnits="userSpaceOnUse">
+            <rect x="8" y="8"
+                  width="5" height="10"
+                  fill="#facc15"
+                  opacity=".25"/>
+        </pattern>
+    </defs>
+
+    <rect width="1200" height="450" fill="url(#sky)"/>
+
+    <circle cx="900" cy="120" r="85"
+            fill="#facc15" opacity=".8"/>
+
+    <g fill="#09090b"
+       transform="translate(840 90) scale(.6)">
+        <path d="M0 8 Q36 34 68 14 L82 40
+                 L90 16 L100 28 L110 16 L118 40
+                 L132 14 Q164 34 200 8 L178 62
+                 Q152 38 130 74 Q112 58 100 98
+                 Q88 58 70 74 Q48 38 22 62 Z"/>
+    </g>
+
+    <g fill="#18181b">
+        <rect x="0" y="240" width="100" height="210"/>
+        <rect x="110" y="180" width="90" height="270"/>
+        <rect x="210" y="260" width="120" height="190"/>
+        <rect x="340" y="130" width="100" height="320"/>
+        <rect x="450" y="220" width="110" height="230"/>
+        <rect x="570" y="290" width="90" height="160"/>
+        <rect x="670" y="170" width="100" height="280"/>
+        <rect x="780" y="250" width="100" height="200"/>
+        <rect x="890" y="210" width="90" height="240"/>
+        <rect x="990" y="150" width="100" height="300"/>
+        <rect x="1100" y="260" width="100" height="190"/>
+    </g>
+
+    <g fill="url(#windows)">
+        <rect x="0" y="240" width="100" height="210"/>
+        <rect x="110" y="180" width="90" height="270"/>
+        <rect x="210" y="260" width="120" height="190"/>
+        <rect x="340" y="130" width="100" height="320"/>
+        <rect x="450" y="220" width="110" height="230"/>
+        <rect x="570" y="290" width="90" height="160"/>
+        <rect x="670" y="170" width="100" height="280"/>
+        <rect x="780" y="250" width="100" height="200"/>
+        <rect x="890" y="210" width="90" height="240"/>
+        <rect x="990" y="150" width="100" height="300"/>
+        <rect x="1100" y="260" width="100" height="190"/>
+    </g>
+
+    <g fill="#09090b">
+        <rect x="30" y="340" width="150" height="110"/>
+        <rect x="260" y="310" width="120" height="140"/>
+        <rect x="500" y="350" width="170" height="100"/>
+        <rect x="800" y="320" width="140" height="130"/>
+        <rect x="1050" y="330" width="150" height="120"/>
+    </g>
+
+</svg>
