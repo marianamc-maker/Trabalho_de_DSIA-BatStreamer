@@ -2,6 +2,7 @@ using BatArchive.Domain.Interfaces;
 using BatArchive.Infrastructure.Context;
 using BatArchive.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using BatArchive.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +26,10 @@ builder.Services.AddScoped(
 
 builder.Services.AddScoped<ISagaRepository, SagaRepository>();
 builder.Services.AddScoped<IFilmeRepository, FilmeRepository>();
+
+// Registro dos serviços da camada Application
+builder.Services.AddScoped<SagaService>();
+builder.Services.AddScoped<FilmeService>();
 
 var app = builder.Build();
 
