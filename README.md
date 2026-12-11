@@ -44,6 +44,25 @@ não sendo um produto oficial da DC Comics.
 
 ---
 
+## Interface do sistema
+
+### Página inicial
+
+![Página inicial](docs/screenshots/home.png)
+
+### Gerenciamento de sagas
+
+![Gerenciamento de sagas](docs/screenshots/sagas.png)
+
+### Catálogo de filmes
+
+![Catálogo de filmes](docs/screenshots/filmes.png)
+
+### API REST e Swagger
+
+![Swagger](docs/screenshots/swagger.png)
+
+
 ## 3. Tecnologias utilizadas
 
 | Tecnologia | Finalidade |
