@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict MtSB1Uc5hZXHOHNsfVzWih0iaXW8xOH6XhZI87sXINJMfK7ASo3b9yviQanT7Li
+\restrict qj9VU30BdKjxe4IB0bxlGebmmfXoRsKTKiXN02oWJvtthkEsqPSrxC71DW0mjBh
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
 
--- Started on 2026-12-15 11:54:08
+-- Started on 2026-12-15 12:54:42
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -143,6 +143,22 @@ COPY public."Filmes" ("Id", "Titulo", "AnoLancamento", "DuracaoMinutos", "Direto
 40	Justice League: Crisis on Infinite Earths – Part One	2024	93	Jeff Wamester	10
 41	Justice League: Crisis on Infinite Earths – Part Two	2024	94	Jeff Wamester	10
 42	Justice League: Crisis on Infinite Earths – Part Three	2024	98	Jeff Wamester	10
+43	Batman: The Dark Knight Returns – Part One	2012	76	Jay Oliva	11
+44	Batman: The Dark Knight Returns – Part Two	2013	76	Jay Oliva	11
+45	Batman Ninja	2018	85	Junpei Mizusaki	12
+46	Batman Ninja vs. Yakuza League	2025	89	Junpei Mizusaki e Shinji Takagi	12
+47	Superman & Batman: Public Enemies	2009	67	Sam Liu	13
+48	Superman & Batman: Apocalypse	2010	78	Lauren Montgomery	13
+49	Batman Unlimited: Animal Instincts	2015	78	Butch Lukic	14
+50	Batman Unlimited: Monster Mayhem	2015	81	Butch Lukic	14
+51	Batman Unlimited: Mechs vs. Mutants	2016	72	Curt Geda	14
+52	Batman: Return of the Caped Crusaders	2016	78	Rick Morales	15
+53	Batman vs. Two-Face	2017	72	Rick Morales	15
+54	LEGO Batman: The Movie – DC Super Heroes Unite	2013	71	Jon Burton	16
+55	The LEGO Movie	2014	100	Phil Lord e Christopher Miller	16
+56	The LEGO Batman Movie	2017	104	Chris McKay	16
+57	The LEGO Movie 2: The Second Part	2019	72	Mike Mitchell	16
+58	LEGO DC Batman: Family Matters	2019	72	Matt Peters 	16
 \.
 
 
@@ -162,6 +178,13 @@ COPY public."Sagas" ("Id", "Nome", "Descricao", "AnoInicio", "AtorInicial") FROM
 8	DC Animated Universe (DCAU)	Universo animado clássico iniciado com Batman: The Animated Series, reconhecido por suas narrativas maduras e pela interpretação de Kevin Conroy como Batman.	1992	Kevin Conroy
 9	DC Animated Movie Universe (DCAMU)	Universo compartilhado de filmes animados inspirado principalmente nos Novos 52, explorando a Liga da Justiça, a Bat-Família e a relação entre Bruce Wayne e Damian Wayne.	2013	Kevin Conroy
 10	Tomorrowverse	Universo animado sucessor do DCAMU, apresentando novas interpretações dos heróis da DC e culminando na adaptação de Crise nas Infinitas Terras.	2020	Jensen Ackles
+11	Batman: The Dark Knight Returns	Adaptação da obra de Frank Miller, apresentando um Bruce Wayne envelhecido que retorna à atividade como Batman após anos de aposentadoria.	2012	Peter Weller
+12	Universo Batman Ninja	Universo de animação japonesa que transporta os personagens de Gotham para cenários inspirados na cultura, história e estética do Japão.	2018	Kōichi Yamadera
+13	Superman & Batman	Duologia animada baseada nos quadrinhos Superman/Batman, explorando a parceria entre os dois principais heróis da DC.	2009	Kevin Conroy
+14	Batman Unlimited	Universo animado voltado à aventura e à ação, apresentando Batman e seus aliados com equipamentos tecnológicos, veículos e ameaças fantásticas.	2015	Roger Craig Smith
+15	Batman 1966 — Universo Animado	Filmes animados que resgatam o estilo, o humor e os personagens da série clássica de Batman de 1966, com o retorno de integrantes do elenco original.	2016	Adam West
+16	LEGO Batman	Coleção de produções animadas que apresentam Batman no universo LEGO, combinando humor, aventura e referências à história do personagem.	2013	Troy Baker
+17	Batman — Animações Independentes	Coleção de filmes animados pertencentes a diferentes continuidades, incluindo adaptações de quadrinhos, histórias alternativas e produções independentes.	2005	Rino Romano
 \.
 
 
@@ -182,7 +205,7 @@ COPY public."__EFMigrationsHistory" ("MigrationId", "ProductVersion") FROM stdin
 -- Name: Filmes_Id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public."Filmes_Id_seq"', 42, true);
+SELECT pg_catalog.setval('public."Filmes_Id_seq"', 58, true);
 
 
 --
@@ -191,7 +214,7 @@ SELECT pg_catalog.setval('public."Filmes_Id_seq"', 42, true);
 -- Name: Sagas_Id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public."Sagas_Id_seq"', 10, true);
+SELECT pg_catalog.setval('public."Sagas_Id_seq"', 17, true);
 
 
 --
@@ -238,11 +261,11 @@ ALTER TABLE ONLY public."Filmes"
     ADD CONSTRAINT "FK_Filmes_Sagas_SagaId" FOREIGN KEY ("SagaId") REFERENCES public."Sagas"("Id") ON DELETE RESTRICT;
 
 
--- Completed on 2026-12-15 11:54:08
+-- Completed on 2026-12-15 12:54:42
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict MtSB1Uc5hZXHOHNsfVzWih0iaXW8xOH6XhZI87sXINJMfK7ASo3b9yviQanT7Li
+\unrestrict qj9VU30BdKjxe4IB0bxlGebmmfXoRsKTKiXN02oWJvtthkEsqPSrxC71DW0mjBh
 
