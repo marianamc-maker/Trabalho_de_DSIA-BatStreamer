@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict qj9VU30BdKjxe4IB0bxlGebmmfXoRsKTKiXN02oWJvtthkEsqPSrxC71DW0mjBh
+\restrict 748zIXswXWYhUvc9dCd2WDDHC8JdqG4WFgE6moPww82wG1wngq8CmXxgDvKgYpY
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
 
--- Started on 2026-12-15 12:54:42
+-- Started on 2026-12-16 11:58:59
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -159,6 +159,29 @@ COPY public."Filmes" ("Id", "Titulo", "AnoLancamento", "DuracaoMinutos", "Direto
 56	The LEGO Batman Movie	2017	104	Chris McKay	16
 57	The LEGO Movie 2: The Second Part	2019	72	Mike Mitchell	16
 58	LEGO DC Batman: Family Matters	2019	72	Matt Peters 	16
+59	The Batman vs. Dracula	2005	83	Michael Goguen	17
+60	Batman: Gotham Knight	2008	75	Vários diretores	17
+61	Batman: Under the Red Hood	2010	75	Brandon Vietti	17
+62	Batman: Year One	2011	64	Sam Liu Lauren Montgomery	17
+63	Batman: Assault on Arkham	2014	76	Jay Oliva e Ethan Spaulding	17
+64	Batman: The Killing Joke	2016	76	Sam Liu	17
+65	Scooby-Doo! & Batman: The Brave and the Bold	2018	75	Jake Castorena	17
+66	Batman: Gotham by Gaslight	2018	78	Sam Liu	17
+67	Batman vs. Teenage Mutant Ninja Turtles	2019	87	Jake Castorena	17
+68	Batman: Death in the Family	2020	31	Brandon Vietti	17
+69	Batman: Soul of the Dragon	2021	83	Sam Liu	17
+70	Batman and Superman: Battle of the Super Sons	2022	79	Matt Peters 	17
+71	Batman: The Doom That Came to Gotham	2023	86	Christopher Berkeley e Sam Liu	17
+72	Merry Little Batman	2023	97	Mike Roth	17
+73	Aztec Batman: Clash of Empires	2025	89	Juan Meza-León	17
+74	Justice League: The New Frontier	2008	75	Dave Bullock	18
+75	Justice League: Crisis on Two Earths	2010	75	Sam Liu Lauren Montgomery	18
+76	Justice League: Doom	2010	77	Lauren Montgomery	18
+77	JLA Adventures: Trapped in Time	2014	52	Giancarlo Volpe	18
+78	Justice League: Gods and Monsters	2015	76	Sam Liu	18
+79	Superman: Red Son	2020	84	Sam Liu	18
+80	Injustice	2021	78	Matt Peters 	18
+81	DC League of Super-Pets	2022	105	Jared Stem	18
 \.
 
 
@@ -185,6 +208,7 @@ COPY public."Sagas" ("Id", "Nome", "Descricao", "AnoInicio", "AtorInicial") FROM
 15	Batman 1966 — Universo Animado	Filmes animados que resgatam o estilo, o humor e os personagens da série clássica de Batman de 1966, com o retorno de integrantes do elenco original.	2016	Adam West
 16	LEGO Batman	Coleção de produções animadas que apresentam Batman no universo LEGO, combinando humor, aventura e referências à história do personagem.	2013	Troy Baker
 17	Batman — Animações Independentes	Coleção de filmes animados pertencentes a diferentes continuidades, incluindo adaptações de quadrinhos, histórias alternativas e produções independentes.	2005	Rino Romano
+18	DC — Universos Alternativos	Coleção de produções animadas independentes da DC nas quais Batman ou suas versões alternativas possuem participação relevante.	2008	Jeremy Sisto
 \.
 
 
@@ -205,7 +229,7 @@ COPY public."__EFMigrationsHistory" ("MigrationId", "ProductVersion") FROM stdin
 -- Name: Filmes_Id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public."Filmes_Id_seq"', 58, true);
+SELECT pg_catalog.setval('public."Filmes_Id_seq"', 81, true);
 
 
 --
@@ -214,7 +238,7 @@ SELECT pg_catalog.setval('public."Filmes_Id_seq"', 58, true);
 -- Name: Sagas_Id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public."Sagas_Id_seq"', 17, true);
+SELECT pg_catalog.setval('public."Sagas_Id_seq"', 18, true);
 
 
 --
@@ -261,11 +285,11 @@ ALTER TABLE ONLY public."Filmes"
     ADD CONSTRAINT "FK_Filmes_Sagas_SagaId" FOREIGN KEY ("SagaId") REFERENCES public."Sagas"("Id") ON DELETE RESTRICT;
 
 
--- Completed on 2026-12-15 12:54:42
+-- Completed on 2026-12-16 11:58:59
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict qj9VU30BdKjxe4IB0bxlGebmmfXoRsKTKiXN02oWJvtthkEsqPSrxC71DW0mjBh
+\unrestrict 748zIXswXWYhUvc9dCd2WDDHC8JdqG4WFgE6moPww82wG1wngq8CmXxgDvKgYpY
 
